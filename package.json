@@ -1,0 +1,38 @@
+{
+  "name": "kelana-studio",
+  "version": "0.1.0",
+  "description": "Kelana Studio desktop editor",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron --disable-gpu .",
+    "dist": "electron-builder --win",
+    "publish": "electron-builder --win --publish always"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.kelana.studio",
+    "productName": "Kelana Studio",
+    "files": [
+      "**/*",
+      "!dist/**"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "01Z43X",
+      "repo": "kelana-studio"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

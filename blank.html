@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;overflow:hidden"><canvas id="c" style="width:100vw;height:100vh"></canvas><script>
+const c=document.getElementById('c'),gl=c.getContext('webgl2');
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nor=a=>a.map(v=>v/Math.hypot(...a)),kali=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+(function f(){c.width=innerWidth;c.height=innerHeight;gl.viewport(0,0,c.width,c.height);gl.clearColor(.55,.75,.95,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+const{eye,tgt}=window.SX||{eye:[0,18,26],tgt:[0,0,0]},z=nor(sub(eye,tgt)),x=nor(kali([0,1,0],z)),y=kali(z,x),F=1.7,a=c.width/c.height,n=.5,far=500,A=(far+n)/(n-far),B=2*far*n/(n-far),t=[-dot(x,eye),-dot(y,eye),-dot(z,eye)],v=[];
+for(let i=0;i<4;i++){const k=i<3?[x[i],y[i],z[i]]:t;v.push(k[0]*F/a,k[1]*F,k[2]*A+(i==3?B:0),-k[2])}
+window.VPE=new Float32Array(v);window.studio?.gambar(gl);requestAnimationFrame(f)})();
+</script></body></html>
