@@ -57,7 +57,7 @@ const kait=h=>KAIT.reduce((s,[a,b])=>{if(!s.includes(a))console.error('Kait tida
 const tambal=h=>desa(h)??TAMBAL.reduce((s,[a,b])=>{if(s.includes('kelana_dekor_v1')&&!s.includes(a))console.error('Tambalan tidak cocok:',a);return s.replace(a,()=>b)},h);
 const namaAman=n=>String(n||'').replace(/[^\w -]/g,'').trim()||'Place';
 function buka(n){const d=path.join(ROOT,namaAman(n));place=JSON.parse(fs.readFileSync(path.join(d,'place.json')));dir=d;riwayat.length=0;terakhir={d,s:JSON.stringify(place)};return place}
-function baru(n,html){const d=path.join(ROOT,namaAman(n));if(fs.existsSync(d))throw Error('Nama place sudah dipakai');fs.mkdirSync(d);
+function baru(n,html){const d=path.join(ROOT,namaAman(n));if(fs.existsSync(d))throw Error('Nama place sudah dipakai');fs.mkdirSync(d,{recursive:true});
  fs.writeFileSync(path.join(d,'game.html'),html||baca('blank.html'));dir=d;place={nama:namaAman(n),parts:[],scripts:{}};simpan();return place}
 async function agen({pesan,key}){
  perlu();key=key||process.env.ANTHROPIC_API_KEY;if(!key)throw Error('Isi API key Anthropic');
@@ -91,7 +91,7 @@ const api={
 app.disableHardwareAcceleration();
 app.whenReady().then(()=>{
  if(app.isPackaged){try{require('electron-updater').autoUpdater.checkForUpdatesAndNotify().catch(()=>{})}catch{}}
- ROOT=path.join(app.getPath('documents'),'KelanaPlaces');fs.mkdirSync(ROOT,{recursive:true});
+ ROOT=(()=>{const d=path.join(app.getPath('documents'),'KelanaPlaces');try{fs.mkdirSync(d,{recursive:true});const t=path.join(d,'.uji');fs.writeFileSync(t,'1');fs.unlinkSync(t);return d}catch{const a=path.join(app.getPath('userData'),'KelanaPlaces');fs.mkdirSync(a,{recursive:true});return a}})();
  const pd=path.join(__dirname,'plugins');
  for(const f of fs.readdirSync(pd).filter(f=>f.endsWith('.js')))try{require(path.join(pd,f))({daftar,cmds,S,N,V})}catch(e){console.error('Plugin gagal:',f,e.message)}
  let port;
