@@ -88,6 +88,7 @@ const api={
  terrain:({data})=>{perlu();place.terrain=data;simpan();return 'ok'},
  alat:()=>Object.entries(cmds).map(([name,c])=>({name,description:c.ket,inputSchema:c.schema})),
  perintah:a=>{if(!cmds[a.name])throw Error('Perintah tidak ada');return cmds[a.name].fn(a.args||{})},agen};
+app.disableHardwareAcceleration();
 app.whenReady().then(()=>{
  if(app.isPackaged){try{require('electron-updater').autoUpdater.checkForUpdatesAndNotify().catch(()=>{})}catch{}}
  ROOT=path.join(app.getPath('documents'),'KelanaPlaces');fs.mkdirSync(ROOT,{recursive:true});
@@ -113,6 +114,6 @@ app.whenReady().then(()=>{
    kirim(200,'application/json',JSON.stringify(out??null))
   }catch(e){kirim(400,'application/json',JSON.stringify({error:e.message}))}});
  srv.once('error',()=>srv.listen(0,'127.0.0.1'));srv.on('listening',()=>{port=srv.address().port;
-  fs.writeFileSync(path.join(ROOT,'.koneksi.json'),JSON.stringify({port,token:TOKEN}),{mode:0o600});
+  try{const kf=path.join(ROOT,'.koneksi.json');if(process.platform==='win32')fs.writeFileSync(kf,JSON.stringify({port,token:TOKEN}));else fs.writeFileSync(kf,JSON.stringify({port,token:TOKEN}),{mode:0o600})}catch(e){console.error('Gagal menulis .koneksi.json:',e.message)}
   new BrowserWindow({width:1300,height:800,title:'Kelana Studio'}).loadURL(`http://127.0.0.1:${port}/?t=${TOKEN}`)});srv.listen(47615,'127.0.0.1')});
 app.on('window-all-closed',()=>app.quit());

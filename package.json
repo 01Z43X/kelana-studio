@@ -1,6 +1,6 @@
 {
   "name": "kelana-studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Kelana Studio desktop editor",
   "main": "main.js",
   "scripts": {
